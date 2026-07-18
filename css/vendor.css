@@ -1,0 +1,42 @@
+/* =========================================================
+   vendor.css — AOS / Swiper overrides
+   ========================================================= */
+
+/* AOS: smoother, slightly faster reveal */
+[data-aos] {
+  transition-duration: 850ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* AOS: disable parallax-style offset jitter on mobile */
+@media (max-width: 768px) {
+  [data-aos] { transition-property: opacity, transform !important; }
+  [data-aos="fade-up"] { transform: translateY(24px) !important; }
+}
+
+/* Swiper pagination bullets — global override (news slider uses these) */
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: #0A2540;
+  opacity: .25;
+  transition: opacity .2s, width .25s, background .25s;
+}
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  width: 28px;
+  border-radius: 6px;
+  background: #FF7A00;
+}
+
+/* Trust carousel — neutralize default slide widths so logos sit naturally */
+.trust .swiper-slide { width: auto !important; }
+.trust .swiper-wrapper {
+  transition-timing-function: linear !important; /* smooth infinite marquee */
+}
+
+/* Reduce motion: freeze Swiper autoplay (handled by vendor-init.js too) */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] { transform: none !important; opacity: 1 !important; }
+  .swiper-wrapper { transition: none !important; }
+}
